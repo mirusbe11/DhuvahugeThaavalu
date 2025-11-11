@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Schedule Planner</title>
+  <style>
+    body { font-family: Arial; background: #f5f5f5; padding: 20px; }
+    h1 { text-align: center; }
+    .task { margin: 10px 0; padding: 10px; background: white; border-radius: 8px; }
+    input, button { padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>My Daily Schedule</h1>
+  <input id="taskInput" placeholder="Enter your task..." />
+  <button onclick="addTask()">Add</button>
+  <div id="taskList"></div>
+
+  <script>
+    const taskList = document.getElementById("taskList");
+    let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+      tasks.forEach((task, i) => {
+        const div = document.createElement("div");
+        div.className = "task";
+        div.innerHTML = `${task} <button onclick="deleteTask(${i})">❌</button>`;
+        taskList.appendChild(div);
+      });
+    }
+
+    function addTask() {
+      const val = document.getElementById("taskInput").value;
+      if (!val) return;
+      tasks.push(val);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      document.getElementById("taskInput").value = "";
+      renderTasks();
+    }
+
+    function deleteTask(i) {
+      tasks.splice(i, 1);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
